@@ -1,8 +1,8 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index ea64888f..1ac2b016 100644
+index 10d1b18f..56007125 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
-@@ -127,6 +127,17 @@ android {
+@@ -136,6 +136,17 @@ android {
      lint {
          lintConfig = file("lint.xml")
      }
@@ -21,19 +21,18 @@ index ea64888f..1ac2b016 100644
  
  allOpen {
 diff --git a/app/build.properties b/app/build.properties
-index 606d01ff..dd7d5f31 100644
+index 810d6d51..dbe955bd 100644
 --- a/app/build.properties
 +++ b/app/build.properties
 @@ -1,7 +1,7 @@
  #Build Properties
--#Sat Jan 10 11:59:55 EST 2026
--version_build=43
--version_major=3
-+#Sat Jan 10 23:05:36 WET 2026
- version_minor=2
--version_patch=1
--version_store=70
-+version_store=71
-+version_patch=2
+-#Sat Jun 27 10:41:19 EDT 2026
+-version_build=2
++#Thu Jul 02 13:21:28 WEST 2026
 +version_build=0
-+version_major=3
+ version_major=3
+ version_minor=3
+-version_patch=0
+-version_store=71
++version_patch=1
++version_store=72

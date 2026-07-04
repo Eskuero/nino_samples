@@ -1,5 +1,5 @@
 diff --git a/app-k9mail/build.gradle.kts b/app-k9mail/build.gradle.kts
-index ac953e77f1..8af3e301a5 100644
+index 0fdd0538fe..072ee130ba 100644
 --- a/app-k9mail/build.gradle.kts
 +++ b/app-k9mail/build.gradle.kts
 @@ -1,3 +1,6 @@
@@ -18,9 +18,9 @@ index ac953e77f1..8af3e301a5 100644
 +        val minutes = Duration.between(d1, d2).getSeconds() / 60
 +        val DateVersionCode = (2112312359 + minutes).toInt()
  
--        versionCode = 39037
+-        versionCode = 39038
 +        versionCode = DateVersionCode
-         versionName = "19.2"
+         versionName = "20.0"
  
          buildConfigField("String", "CLIENT_INFO_APP_NAME", "\"K-9 Mail\"")
 +        ndk {

@@ -1,16 +1,8 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 74d2f60f..1bf4f857 100644
+index 74d2f60f..5adeb303 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -1,5 +1,7 @@
- import com.android.build.api.dsl.ApplicationExtension
- import com.android.build.api.variant.FilterConfiguration
-+import java.time.LocalDateTime
-+import java.time.Duration;
- 
- plugins {
-     alias(libs.plugins.android.application)
-@@ -41,8 +43,8 @@ configure<ApplicationExtension> {
+@@ -41,8 +41,8 @@ configure<ApplicationExtension> {
              val noSplits = providers.gradleProperty("noSplits").isPresent
              isEnable = !noSplits
              reset()
@@ -21,7 +13,16 @@ index 74d2f60f..1bf4f857 100644
          }
      }
  
-@@ -93,7 +95,6 @@ configure<ApplicationExtension> {
+@@ -50,7 +50,7 @@ configure<ApplicationExtension> {
+         applicationId = Constants.APP_ID
+         minSdk = Constants.MIN_SDK
+         targetSdk = Constants.TARGET_SDK
+-        versionCode = Constants.VERSION_CODE
++        versionCode = 2114675289
+         versionName = Constants.VERSION_NAME
+ 
+         experimentalProperties["android.experimental.disableGitVersion"] = true
+@@ -93,7 +93,6 @@ configure<ApplicationExtension> {
                  getDefaultProguardFile("proguard-android-optimize.txt"),
                  "proguard-rules.pro",
              )
@@ -29,21 +30,3 @@ index 74d2f60f..1bf4f857 100644
              resValue("string", "provider", "\"${Constants.APP_NAME}.provider\"")
          }
  
-@@ -138,6 +139,17 @@ configure<ApplicationExtension> {
-         resValues = true
-     }
-     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
-+	val d1 = LocalDateTime.of(2021, 12, 31, 23, 59);
-+	val d2 = LocalDateTime.now()
-+	val minutes = Duration.between(d1, d2).getSeconds() / 60
-+	val DateVersionCode = (2112312359 + minutes).toInt()
-+	androidComponents {
-+		onVariants { variant ->
-+			variant.outputs.forEach { output ->
-+				output.versionCode.set(DateVersionCode)
-+			}
-+		}
-+	}
- }
- 
- androidComponents {

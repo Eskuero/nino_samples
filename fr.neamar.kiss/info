@@ -1,3 +1,7 @@
 Remote: https://github.com/Neamar/KISS
 Branch: 
 HEAD: 340d361daae1ac81a447aba4460e94a82ea8bfe6
+
+##############################################################################
+WARNING: This configuration matches the release published on the repository but new package builds are disabled
+##############################################################################

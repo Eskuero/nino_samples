@@ -11,10 +11,27 @@ git checkout pubspec.lock;
 sed -i -e "s/^\#f//" pubspec.yaml;
 sed -i -e 's/^\/\/f //' android/app/build.gradle;
 
+
+# Set the date and time in seconds since epoch (January 1, 1970)
+start_time=1640995200
+# Get the current time in seconds since epoch
+current_time=$(date +%s)
+# Calculate the difference between the start time and the current time
+diff=$(( $current_time - $start_time ))
+# Convert the difference to minutes
+minutes=$(( $diff / 60 ))
+# Calculate the new versioncode
+versioncode=$(( 2112312359 + $minutes ))
+
+
+echo "Applying versionCode: ${versioncode}"
+sed -i "s/versionCode .*/versionCode ${versioncode}/" android/app/build.gradle
+sed -i '/signingConfig signingConfigs.release/d' android/app/build.gradle;
+
 flutter config --no-analytics;
 flutter pub get;
 npm install;
-make translation;
+mise --yes translation;
 
 cd $PUB_CACHE/hosted/pub.dev/geolocator_android-*/android;
 sed -i -e '/gms/d' build.gradle;
@@ -25,4 +42,4 @@ sed -i -e '/if (forceAndroidLocationManager) {/,/^  }/c return new LocationManag
 cd ../../../../../../../../../../../../;
 flutter build apk --release;
 
-rm build/app/outputs/apk/release/app-release-unsigned.apk;
+rm build/app/outputs/apk/release/app-release.apk;

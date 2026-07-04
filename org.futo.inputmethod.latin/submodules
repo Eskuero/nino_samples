@@ -16,11 +16,11 @@ d87d9dbdf3966bbe18413be375dab2f6c7bbdfdd
 
 Entering 'libs'
 https://gitlab.futo.org/keyboard/android-libs.git
-4b6ddbf9d4ae1abe379c6df609bafbb8be9a9e7c
+be4362cf82022e613cd34ff95d579c8502eaad8e
 
 Entering 'translations'
 https://gitlab.futo.org/keyboard/keyboard-translations-public.git
-f2b58d1d4dd14f29b334526d934e998047686eaf
+8cd47ae043e8d9fe23878ac7e473f4817b9e2681
 
 Entering 'voiceinput-shared/src/main/ml'
 https://gitlab.futo.org/keyboard/voice-input-models.git

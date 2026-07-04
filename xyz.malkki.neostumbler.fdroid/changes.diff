@@ -1,41 +1,25 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 71d58903..dd7c02a1 100644
+index 992ca209..9beff9de 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -1,5 +1,7 @@
- import com.mikepenz.aboutlibraries.plugin.DuplicateMode
- import com.mikepenz.aboutlibraries.plugin.DuplicateRule
-+import java.time.LocalDateTime
-+import java.time.Duration
+@@ -33,7 +33,7 @@ android {
  
- plugins {
-     id("convention.android-app")
-@@ -9,15 +11,6 @@ plugins {
-     alias(libs.plugins.aboutLibraries)
- }
+     defaultConfig {
+         applicationId = "xyz.malkki.neostumbler"
+-        versionCode = 64
++        versionCode = 2114680397
+         versionName = "2.3.6"
  
--bundletool {
--    signingConfig {
--        storeFile.set(rootProject.layout.projectDirectory.file("keystore.jks"))
--        storePassword.set(providers.environmentVariable("SIGNING_STORE_PASSWORD"))
--        keyAlias.set(providers.environmentVariable("SIGNING_KEY_ALIAS"))
--        keyPassword.set(providers.environmentVariable("SIGNING_KEY_PASSWORD"))
--    }
--}
--
- android {
-     namespace = "xyz.malkki.neostumbler"
-     compileSdk = 36
-@@ -87,8 +80,6 @@ android {
+         androidResources {
+@@ -87,7 +87,6 @@ android {
          getByName("debug") { applicationIdSuffix = ".dev" }
  
          getByName("release") {
 -            signingConfig = signingConfigs.getByName("release")
--
+ 
              isDebuggable = false
  
-             isMinifyEnabled = true
-@@ -99,7 +90,7 @@ android {
+@@ -99,7 +98,7 @@ android {
                  "proguard-rules.pro",
              )
  
@@ -44,7 +28,7 @@ index 71d58903..dd7c02a1 100644
          }
      }
  
-@@ -185,9 +176,9 @@ android {
+@@ -185,9 +184,9 @@ android {
              isEnable = project.hasProperty("enableAbiSplit")
  
              reset()
@@ -56,22 +40,12 @@ index 71d58903..dd7c02a1 100644
          }
      }
  
-@@ -198,6 +189,18 @@ android {
-     }
- 
-     testOptions { unitTests { isReturnDefaultValues = true } }
-+
-+    val d1 = LocalDateTime.of(2021, 12, 31, 23, 59);
-+    val d2 = LocalDateTime.now()
-+    val minutes = Duration.between(d1, d2).getSeconds() / 60
-+    val DateVersionCode = (2112312359 + minutes).toInt()
-+    androidComponents {
-+        onVariants { variant ->
-+            variant.outputs.forEach { output ->
-+                output.versionCode.set(DateVersionCode)
-+            }
-+        }
-+    }
+@@ -227,7 +226,7 @@ tasks.register("printVersionName") {
  }
  
- tasks.register<Copy>("copyPrivacyPolicy") {
+ tasks.register("printVersionCode") {
+-    val versionCode = project.android.defaultConfig.versionCode
++    val versionCode = 2114680397
+ 
+     doLast { println(versionCode) }
+ }

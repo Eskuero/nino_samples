@@ -1,29 +1,22 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index bc2ce7add7..23d96879ef 100644
+index ecd5ed8e7b..cc9271b9eb 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -25,6 +25,8 @@ import extension.locales
- import extension.setupDependencyInjection
- import extension.testCommonDependencies
- import java.util.Locale
-+import java.time.LocalDateTime
-+import java.time.Duration
- 
- plugins {
-     id("io.element.android-compose-application")
-@@ -46,11 +48,6 @@ android {
-         versionCode = Versions.VERSION_CODE
+@@ -44,12 +44,11 @@ android {
+     defaultConfig {
+         applicationId = BuildTimeConfig.APPLICATION_ID
+         targetSdk = Versions.TARGET_SDK
+-        versionCode = Versions.VERSION_CODE
++        versionCode = 2114679652
          versionName = Versions.VERSION_NAME
  
--        // Keep abiFilter for the universalApk
--        ndk {
+         // Keep abiFilter for the universalApk
+         ndk {
 -            abiFilters += listOf("armeabi-v7a", "x86", "arm64-v8a", "x86_64")
--        }
--
+         }
+ 
          // Ref: https://developer.android.com/studio/build/configure-apk-splits.html#configure-abi-split
-         splits {
-             // Configures multiple APKs based on ABI.
-@@ -67,9 +64,9 @@ android {
+@@ -68,9 +67,9 @@ android {
  
                  if (!buildingAppBundle) {
                      // Specifies a list of ABIs that Gradle should create APKs for.
@@ -35,34 +28,27 @@ index bc2ce7add7..23d96879ef 100644
                  }
              }
          }
-@@ -121,7 +118,6 @@ android {
-                 "login_redirect_scheme",
-                 oAuthRedirectSchemeBase,
-             )
--            signingConfig = signingConfigs.getByName("debug")
- 
-             optimization {
-                 enable = true
-@@ -227,6 +223,10 @@ androidComponents {
-         "x86_64" to 4,
-     )
- 
-+    val d1 = LocalDateTime.of(2021, 12, 31, 23, 59);
-+    val d2 = LocalDateTime.now()
-+    val minutes = Duration.between(d1, d2).getSeconds() / 60
-+    val DateVersionCode = (2112312359 + minutes).toInt()
-     onVariants { variant ->
-         // Assigns a different version code for each output APK
-         // other than the universal APK.
-@@ -237,7 +237,7 @@ androidComponents {
+@@ -238,7 +237,6 @@ androidComponents {
              val abiCode = abiVersionCodes[name] ?: 0
              // Assigns the new version code to output.versionCode, which changes the version code
              // for only the output APK, not for the variant itself.
 -            output.versionCode.set((output.versionCode.orNull ?: 0) * 10 + abiCode)
-+            output.versionCode.set(DateVersionCode + abiCode)
          }
      }
  
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index d63e18ec1a..ab4f588c5e 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -9,7 +9,7 @@
+     xmlns:tools="http://schemas.android.com/tools">
+ 
+     <!-- To be able to install APK from the application -->
+-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
++    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" /><uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+ 
+     <application
+         android:name=".ElementXApplication"
 diff --git a/gradle.properties b/gradle.properties
 index ce03899940..16725cdd22 100644
 --- a/gradle.properties

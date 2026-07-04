@@ -2,6 +2,22 @@ Entering 'hevtunnel/src/main/jni/hev-socks5-tunnel'
 https://github.com/heiher/hev-socks5-tunnel
 5ec615875f3bcabaf0319103b931e00592fc883a
 
+Entering 'hevtunnel/src/main/jni/hev-socks5-tunnel/src/core'
+https://github.com/heiher/hev-socks5-core
+4be2e621813ba0315cfacd995bf501bde91d6996
+
+Entering 'hevtunnel/src/main/jni/hev-socks5-tunnel/third-part/hev-task-system'
+https://github.com/heiher/hev-task-system
+8d83bbbf79557138726c8ee5a5fae99cbb978d61
+
+Entering 'hevtunnel/src/main/jni/hev-socks5-tunnel/third-part/lwip'
+https://github.com/heiher/lwip
+07dbf162c718cc78ddedb9e67c6ebd17065eaf13
+
+Entering 'hevtunnel/src/main/jni/hev-socks5-tunnel/third-part/yaml'
+https://github.com/heiher/yaml
+efa36117a8646d26d12b58e05bac472d7854a70d
+
 Entering 'tunnel/tools/amneziawg-tools'
 https://github.com/amnezia-vpn/amneziawg-tools
 5d6179a6d0842e98dfb349c28cf1bd8e4b9d1079
