@@ -13,6 +13,7 @@
 		keyalias = "key2"
 		javahome = "/usr/lib/jvm/java-17-openjdk"
 	[projects."com.fsck.k9"]
+		preserve = false
 		tagregex = "^THUNDERBIRD_(\\d+)(_[^v])?$"
 		javahome = "/usr/lib/jvm/java-21-openjdk"
 		[projects."com.fsck.k9".tasks.release]
@@ -34,6 +35,7 @@
 		followtags = false
 	[projects."org.schabi.newpipe"]
 		followtags = true
+		preserve = false
 	[projects."org.fossify.gallery"]
 		[projects."org.fossify.gallery".tasks.fossrelease]
 			exec = "assembleFossRelease"
@@ -104,6 +106,8 @@
 			exec = "assembleDegoogledRelease"
 	[projects."im.molly.app"]
 		followtags = false
+		preserve = false
+		javahome = "/usr/lib/jvm/java-21-openjdk"
 		[projects."im.molly.app".tasks.fossrelease]
 			exec = "assembleprodStoreRelease"
 	[projects."com.retroarch"]
@@ -153,5 +157,6 @@
 		[projects."com.zaneschepke.wireguardautotunnel".tasks.fdroidrelease]
 			exec = "assembleFdroidRelease"
 	[projects."com.jerboa"]
+		preserve = false
 		[projects."com.jerboa".tasks.fdroidrelease]
 			exec = "assembleFdroidRelease"

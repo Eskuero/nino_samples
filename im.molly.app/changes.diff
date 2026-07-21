@@ -1,40 +1,21 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index b1d77b1517..0c83ed4ca3 100644
+index 2abd4f393e..e5ad5605f0 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -1,3 +1,7 @@
-+import com.android.build.api.variant.FilterConfiguration.FilterType.*
-+import java.time.LocalDateTime
-+import java.time.Duration;
-+
- plugins {
-   alias(libs.plugins.android.application)
-   alias(libs.plugins.jetbrains.kotlin.android)
-@@ -225,7 +229,7 @@ android {
+@@ -160,7 +160,7 @@ android {
+   defaultConfig {
+     val sourceVersionNameWithRevision = "${canonicalVersionName}-${mollyRevision}"
+ 
+-    versionCode = (canonicalVersionCode * maxHotfixVersions) + mollyRevision + currentHotfixVersion
++    versionCode = 2114701019
+     versionName = if (ciEnabled) requireCommitTag() else sourceVersionNameWithRevision
+ 
+     minSdk = libs.versions.minSdk.get().toInt()
+@@ -221,7 +221,6 @@ android {
  
      ndk {
        //noinspection ChromeOsAbiSupport
 -      abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
-+      abiFilters += listOf("arm64-v8a")
      }
  
      testInstrumentationRunner = "org.thoughtcrime.securesms.testing.SignalTestRunner"
-@@ -391,6 +395,18 @@ android {
-         output.outputFileName = "${baseAppFileName}${flavors}${unsigned}-${versionName}.apk"
-       }
-   }
-+
-+  val d1 = LocalDateTime.of(2021, 12, 31, 23, 59);
-+  val d2 = LocalDateTime.now()
-+  val minutes = Duration.between(d1, d2).getSeconds() / 60
-+  val DateVersionCode = (2112312359 + minutes).toInt()
-+  androidComponents {
-+    onVariants { variant ->
-+      variant.outputs.forEach { output ->
-+        output.versionCode.set(DateVersionCode)
-+      }
-+    }
-+  }
- }
- 
- dependencies {

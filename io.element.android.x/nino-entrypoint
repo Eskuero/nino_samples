@@ -19,5 +19,4 @@ sed -i '/listOf(\"armeabi-v7a\", \"x86\", \"arm64-v8a\", \"x86_64\")/d' app/buil
 sed -i '/output\.versionCode\.set((output\.versionCode\.orNull ?: 0) \* 10 + abiCode)/d' app/build.gradle.kts;
 sed -i "s/include(\"armeabi-v7a\", \"x86\", \"arm64-v8a\", \"x86_64\")/include(\"arm64-v8a\")/" app/build.gradle.kts;
 sed -i "s/isUniversalApk = true/isUniversalApk = false/" app/build.gradle.kts;
-sed -i "s/<uses-permission android:name=\"android.permission.REQUEST_INSTALL_PACKAGES\" \/>/<uses-permission android:name=\"android.permission.REQUEST_INSTALL_PACKAGES\" \/><uses-permission android:name=\"android.permission.ACCESS_LOCAL_NETWORK\" \/>/" app/src/main/AndroidManifest.xml;
 sed -i "s/-Xmx4g/-Xmx12g/" gradle.properties;

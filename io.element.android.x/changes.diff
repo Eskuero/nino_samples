@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index ecd5ed8e7b..cc9271b9eb 100644
+index ecd5ed8e7b..5ce3c52da2 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -44,12 +44,11 @@ android {
@@ -7,7 +7,7 @@ index ecd5ed8e7b..cc9271b9eb 100644
          applicationId = BuildTimeConfig.APPLICATION_ID
          targetSdk = Versions.TARGET_SDK
 -        versionCode = Versions.VERSION_CODE
-+        versionCode = 2114679652
++        versionCode = 2114698347
          versionName = Versions.VERSION_NAME
  
          // Keep abiFilter for the universalApk
@@ -36,29 +36,3 @@ index ecd5ed8e7b..cc9271b9eb 100644
          }
      }
  
-diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index d63e18ec1a..ab4f588c5e 100644
---- a/app/src/main/AndroidManifest.xml
-+++ b/app/src/main/AndroidManifest.xml
-@@ -9,7 +9,7 @@
-     xmlns:tools="http://schemas.android.com/tools">
- 
-     <!-- To be able to install APK from the application -->
--    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" /><uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
- 
-     <application
-         android:name=".ElementXApplication"
-diff --git a/gradle.properties b/gradle.properties
-index ce03899940..16725cdd22 100644
---- a/gradle.properties
-+++ b/gradle.properties
-@@ -13,7 +13,7 @@
- # http://www.gradle.org/docs/current/userguide/build_environment.html
- # Specifies the JVM arguments used for the daemon process.
- # The setting is particularly useful for tweaking memory settings.
--org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8 -XX:+UseG1GC
-+org.gradle.jvmargs=-Xmx12g -Dfile.encoding=UTF-8 -XX:+UseG1GC
- 
- # AndroidX package structure to make it clearer which packages are bundled with the
- # Android operating system, and which are packaged with your app"s APK

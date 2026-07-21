@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Set the date and time in seconds since epoch (January 1, 1970)
+start_time=1640995200
+# Get the current time in seconds since epoch
+current_time=$(date +%s)
+# Calculate the difference between the start time and the current time
+diff=$(( $current_time - $start_time ))
+# Convert the difference to minutes
+minutes=$(( $diff / 60 ))
+# Calculate the new versioncode
+versioncode=$(( 2112312359 + $minutes ))
+
+
+echo "Applying versionCode: ${versioncode}"
+git checkout app/build.gradle.kts;
+sed -i "s/versionCode = .*/versionCode = ${versioncode}/" app/build.gradle.kts
+sed -i '/^                signingConfig = signingConfigs.getByName("release")$/d' app/build.gradle.kts;

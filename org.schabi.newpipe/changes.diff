@@ -1,44 +1,13 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 4469e297d..85757c6f0 100644
+index 74e8ebd68..23a6900bf 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -4,6 +4,8 @@
-  */
- 
- import com.android.build.api.dsl.ApplicationExtension
-+import java.time.LocalDateTime
-+import java.time.Duration;
- 
- plugins {
-     alias(libs.plugins.android.application)
-@@ -51,6 +53,11 @@ configure<ApplicationExtension> {
-         System.getProperty("versionNameSuffix")?.let { versionNameSuffix = it }
- 
-         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-+		ndk {
-+			abiFilters.apply {
-+				add("arm64-v8a")
-+			}
-+		}
-     }
- 
-     buildTypes {
-@@ -127,6 +134,18 @@ configure<ApplicationExtension> {
-             )
+@@ -48,7 +48,7 @@ configure<ApplicationExtension> {
+             version = release(NEWPIPE_VERSION_SDK_TARGET)
          }
-     }
-+
-+    val d1 = LocalDateTime.of(2021, 12, 31, 23, 59);
-+    val d2 = LocalDateTime.now()
-+    val minutes = Duration.between(d1, d2).getSeconds() / 60
-+    val DateVersionCode = (2112312359 + minutes).toInt()
-+    androidComponents {
-+        onVariants { variant ->
-+            variant.outputs.forEach { output ->
-+                output.versionCode.set(DateVersionCode)
-+            }
-+        }
-+    }
- }
  
- ksp {
+-        versionCode = System.getProperty("versionCodeOverride")?.toInt() ?: NEWPIPE_VERSION_CODE
++        versionCode = 2114706690
+ 
+         versionName = NEWPIPE_VERSION_NAME
+         System.getProperty("versionNameSuffix")?.let { versionNameSuffix = it }
