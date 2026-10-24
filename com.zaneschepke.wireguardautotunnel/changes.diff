@@ -1,8 +1,8 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 5c316600..7436b7cd 100644
+index fbdd556a..87a06a91 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -48,8 +48,8 @@ configure<ApplicationExtension> {
+@@ -49,8 +49,8 @@ configure<ApplicationExtension> {
              val noSplits = providers.gradleProperty("noSplits").isPresent
              isEnable = !noSplits
              reset()
@@ -13,20 +13,20 @@ index 5c316600..7436b7cd 100644
          }
      }
  
-@@ -57,7 +57,7 @@ configure<ApplicationExtension> {
+@@ -58,7 +58,7 @@ configure<ApplicationExtension> {
          applicationId = Constants.APP_ID
-         minSdk = Constants.MIN_SDK
-         targetSdk = Constants.TARGET_SDK
--        versionCode = Constants.VERSION_CODE
-+        versionCode = 2114698355
-         versionName = Constants.VERSION_NAME
+         minSdk = libs.versions.minSdk.get().toInt()
+         targetSdk = libs.versions.targetSdk.get().toInt()
+-        versionCode = libs.versions.versionCode.get().toInt()
++        versionCode = 2114835808
+         versionName = libs.versions.versionName.get()
  
          experimentalProperties["android.experimental.disableGitVersion"] = true
-@@ -100,7 +100,6 @@ configure<ApplicationExtension> {
+@@ -99,7 +99,6 @@ configure<ApplicationExtension> {
                  getDefaultProguardFile("proguard-android-optimize.txt"),
                  "proguard-rules.pro",
              )
 -            signingConfig = signingConfigs.getByName(Constants.RELEASE)
              manifestPlaceholders["providerAuthority"] = "${Constants.APP_NAME}.provider"
-             buildConfigField("String", "FILE_PROVIDER_AUTHORITY", "\"${Constants.APP_NAME}.provider\"")
-         }
+             buildConfigField(
+                 "String",

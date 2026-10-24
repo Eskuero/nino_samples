@@ -4,7 +4,7 @@ rm -rf node_modules;
 source /usr/share/nvm/init-nvm.sh;
 nvm install 24;
 nvm use 24;
-yarn add expo@54.0.34;
+yarn add expo@57.0.24;
 cp google-services.json.example google-services.json;
 pnpm intl:build;
 EXPO_NO_GIT_STATUS=1 npx --yes expo prebuild --platform android --clean;

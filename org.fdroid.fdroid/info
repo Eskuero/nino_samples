@@ -1,3 +1,7 @@
 Remote: https://github.com/f-droid/fdroidclient
 Branch: 
 HEAD: 0ea06b1c1d68765c4a434d0b676b3e0f23f04cb1
+
+##############################################################################
+WARNING: This configuration matches the release published on the repository but new package builds are disabled
+##############################################################################

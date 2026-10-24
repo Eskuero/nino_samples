@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 2abd4f393e..e5ad5605f0 100644
+index 8a60cd3181..3093aac088 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -160,7 +160,7 @@ android {
@@ -7,7 +7,7 @@ index 2abd4f393e..e5ad5605f0 100644
      val sourceVersionNameWithRevision = "${canonicalVersionName}-${mollyRevision}"
  
 -    versionCode = (canonicalVersionCode * maxHotfixVersions) + mollyRevision + currentHotfixVersion
-+    versionCode = 2114701019
++    versionCode = 2114778144
      versionName = if (ciEnabled) requireCommitTag() else sourceVersionNameWithRevision
  
      minSdk = libs.versions.minSdk.get().toInt()

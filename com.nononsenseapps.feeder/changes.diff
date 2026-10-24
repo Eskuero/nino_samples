@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index ca44b125..ef394a5e 100644
+index 94559066..e5ec77d0 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -1,4 +1,7 @@
@@ -10,7 +10,7 @@ index ca44b125..ef394a5e 100644
  
  plugins {
      alias(libs.plugins.android.application)
-@@ -55,6 +58,12 @@ android {
+@@ -56,6 +59,12 @@ android {
  
          // For espresso tests
          testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -23,7 +23,7 @@ index ca44b125..ef394a5e 100644
      }
  
      dependenciesInfo {
-@@ -204,6 +213,18 @@ android {
+@@ -202,6 +211,18 @@ android {
          textOutput = file("stdout")
          textReport = true
      }

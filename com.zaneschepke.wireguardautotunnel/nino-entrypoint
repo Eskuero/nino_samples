@@ -14,7 +14,7 @@ versioncode=$(( 2112312359 + $minutes ))
 
 echo "Applying versionCode: ${versioncode}"
 git checkout app/build.gradle.kts;
-sed -i "s/Constants.VERSION_CODE/${versioncode}/" app/build.gradle.kts
+sed -i "s/libs.versions.versionCode.get().toInt()/${versioncode}/" app/build.gradle.kts
 sed -i '/^            signingConfig = signingConfigs.getByName(Constants.RELEASE)$/d' app/build.gradle.kts;
 sed -i "s/include(\"armeabi-v7a\", \"arm64-v8a\")/include(\"arm64-v8a\")/" app/build.gradle.kts;
 sed -i "s/isUniversalApk = \!noSplits/isUniversalApk = false/" app/build.gradle.kts;

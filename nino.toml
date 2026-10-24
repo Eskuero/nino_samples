@@ -11,11 +11,10 @@
 		build = true
 		keystore = "store2"
 		keyalias = "key2"
-		javahome = "/usr/lib/jvm/java-17-openjdk"
+		javahome = "/usr/lib/jvm/java-21-openjdk"
 	[projects."com.fsck.k9"]
 		preserve = false
 		tagregex = "^THUNDERBIRD_(\\d+)(_[^v])?$"
-		javahome = "/usr/lib/jvm/java-21-openjdk"
 		[projects."com.fsck.k9".tasks.release]
 			exec = "app-k9mail:assembleFossRelease"
 	[projects."com.kunzisoft.keepass.libre"]
@@ -37,6 +36,7 @@
 		followtags = true
 		preserve = false
 	[projects."org.fossify.gallery"]
+		preserve = false
 		[projects."org.fossify.gallery".tasks.fossrelease]
 			exec = "assembleFossRelease"
 	[projects."org.fossify.calendar"]
@@ -50,10 +50,9 @@
 			exec = "assembleLibreRelease"
 	[projects."io.github.snd_r.komelia"]
 		[projects."io.github.snd_r.komelia".tasks.release]
-			exec = "komelia-app:assembleRelease"
+			exec = "komelia-app:androidApp:assembleRelease"
 	[projects."io.element.android.x"]
 		preserve = false
-		javahome = "/usr/lib/jvm/java-21-openjdk"
 		[projects."io.element.android.x".tasks.release]
 			exec = "app:assembleFdroidRelease"
 	[projects."org.joinmastodon.android.moshinda"]
@@ -65,6 +64,7 @@
 			exec = "tasks"
 	[projects."com.fredrikburmester.streamyfin"]
 		subdir = "android"
+		javahome = "/usr/lib/jvm/java-17-openjdk"
 	[projects."com.rajarsheechatterjee.LNReader"]
 		subdir = "android"
 	[projects."xyz.blueskyweb.app"]
@@ -77,9 +77,7 @@
 	[projects."com.termux"]
 		javahome = "/usr/lib/jvm/java-11-openjdk"
 	[projects."at.bitfire.davdroid"]
-		javahome = "/usr/lib/jvm/java-21-openjdk"
 	[projects."com.omgodse.notally"]
-		javahome = "/usr/lib/jvm/java-21-openjdk"
 	[projects."com.google.android.apps.photos"]
 		[projects."com.google.android.apps.photos".tasks.photosonlyrelease]
 			exec = "assemblePhotosonlyRelease"
@@ -94,7 +92,6 @@
 		[projects."xyz.malkki.neostumbler.fdroid".tasks.fdroidrelease]
 			exec = "assembleFdroidDefaultRelease"
 	[projects."io.heckel.ntfy"]
-		followtags = false
 		[projects."io.heckel.ntfy".tasks.fdroidrelease]
 			exec = "assembleFdroidRelease"
 	[projects."com.craxiom.networksurvey"]
@@ -107,7 +104,6 @@
 	[projects."im.molly.app"]
 		followtags = false
 		preserve = false
-		javahome = "/usr/lib/jvm/java-21-openjdk"
 		[projects."im.molly.app".tasks.fossrelease]
 			exec = "assembleprodStoreRelease"
 	[projects."com.retroarch"]
@@ -129,7 +125,6 @@
 		[projects.Fedilab.tasks.fdroidrelease]
 			exec = "assembleFdroidRelease"
 	[projects.AuroraStore]
-		javahome = "/usr/lib/jvm/java-21-openjdk"
 		[projects.AuroraStore.tasks.vanillarelease]
 			exec = "assembleVanillaRelease"
 	[projects.Openlib]

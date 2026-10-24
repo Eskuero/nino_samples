@@ -1,3 +1,7 @@
 Remote: https://github.com/LNReader/lnreader
 Branch: 
 HEAD: 3f8071e48ee603f906cc9e3910abe90d6e3874a5
+
+##############################################################################
+WARNING: This configuration matches the release published on the repository but new package builds are disabled
+##############################################################################

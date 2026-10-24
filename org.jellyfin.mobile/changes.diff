@@ -1,31 +1,19 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 57715853..06e9e643 100644
+index 396dbe27..6ee13619 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -1,5 +1,8 @@
  import io.gitlab.arturbosch.detekt.Detekt
- import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 +import com.android.build.api.variant.FilterConfiguration.FilterType.*
 +import java.time.LocalDateTime
 +import java.time.Duration;
  
  plugins {
      alias(libs.plugins.android.app)
-@@ -30,6 +33,11 @@ android {
-         setProperty("archivesBaseName", "jellyfin-android-v$versionName")
-         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-         vectorDrawables.useSupportLibrary = true
-+        ndk {
-+            abiFilters.apply {
-+                add("arm64-v8a")
-+            }
-+        }
-     }
- 
-     val releaseSigningConfig = SigningHelper.loadSigningConfig(project)?.let { config ->
-@@ -96,6 +104,17 @@ android {
-         abortOnError = false
-         sarifReport = true
+@@ -120,6 +123,17 @@ android {
+     room {
+         schemaDirectory("$projectDir/schemas")
      }
 +    val d1 = LocalDateTime.of(2021, 12, 31, 23, 59);
 +    val d2 = LocalDateTime.now()
@@ -40,4 +28,4 @@ index 57715853..06e9e643 100644
 +    }
  }
  
- ksp {
+ base.archivesName.set("jellyfin-android-v${project.getVersionName()}")

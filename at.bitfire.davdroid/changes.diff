@@ -1,5 +1,5 @@
 diff --git a/app-ose/build.gradle.kts b/app-ose/build.gradle.kts
-index 9c80ef9d3..f72964c0d 100644
+index 515d97804..ec154359f 100644
 --- a/app-ose/build.gradle.kts
 +++ b/app-ose/build.gradle.kts
 @@ -2,6 +2,9 @@
@@ -24,16 +24,17 @@ index 9c80ef9d3..f72964c0d 100644
  
          // Currently no instrumentation tests for app-ose, so no testInstrumentationRunner
      }
-@@ -84,11 +92,19 @@ android {
+@@ -91,12 +99,19 @@ android {
              proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules-release.pro")
  
              isShrinkResources = true
 -
--            // must be after signingConfigs {} block
+-            // Must be after signingConfigs {} block. Uncomment following line to test release build with debug signing key:
+-            // signingConfig = signingConfigs.getByName("debug")
 -            signingConfig = signingConfigs.findByName("bitfire")
          }
      }
-+    val d1 = LocalDateTime.of(2021, 12, 31, 23, 59);
++	val d1 = LocalDateTime.of(2021, 12, 31, 23, 59);
 +	val d2 = LocalDateTime.now()
 +	val minutes = Duration.between(d1, d2).getSeconds() / 60
 +	val DateVersionCode = (2112312359 + minutes).toInt()
@@ -47,7 +48,7 @@ index 9c80ef9d3..f72964c0d 100644
  }
  
  dependencies {
-@@ -125,4 +141,4 @@ dependencies {
+@@ -133,4 +148,4 @@ dependencies {
      implementation(libs.guava)
      implementation(libs.okhttp.base)
      implementation(libs.openid.appauth)

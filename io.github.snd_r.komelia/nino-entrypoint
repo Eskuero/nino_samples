@@ -1,9 +1,25 @@
 #!/bin/bash
 
+# Set the date and time in seconds since epoch (January 1, 1970)
+start_time=1640995200
+# Get the current time in seconds since epoch
+current_time=$(date +%s)
+# Calculate the difference between the start time and the current time
+diff=$(( $current_time - $start_time ))
+# Convert the difference to minutes
+minutes=$(( $diff / 60 ))
+# Calculate the new versioncode
+versioncode=$(( 2112312359 + $minutes ))
+
+
+echo "Applying versionCode: ${versioncode}"
+git checkout komelia-app/androidApp/build.gradle.kts
+sed -i "s/versionCode = .*/versionCode = ${versioncode}/" komelia-app/androidApp/build.gradle.kts
+
 # Uncomment this line to rebuild the compilation image
-docker build -t komelia-build-android-arm64 . -f ./cmake/android.Dockerfile
+docker build -t komelia-build-android . -f ./cmake/android.Dockerfile
 rm -rf cmake/build*;
-docker run -v .:/build komelia-build-android-arm64 aarch64;
+docker run -v .:/build komelia-build-android aarch64;
 if [[ "$?" != "0" ]]; then
 	echo "Ha fallado compilar las librerias";
 	exit 1;
@@ -15,4 +31,7 @@ echo "#################################";
 echo "Se han movido $numero librerias"
 echo "#################################";
 echo "";
-./gradlew buildWebui;
+source /usr/share/nvm/init-nvm.sh;
+nvm install 22;
+nvm use 22;
+./gradlew buildEpubReaders;

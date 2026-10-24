@@ -1,13 +1,13 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 58e7fbb..181ac4b 100644
+index 2bc8477..7b8b823 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -12,7 +12,7 @@ android {
          applicationId = "com.jarsilio.android.scrambledeggsif"
          minSdk = 23
          targetSdk = 37
--        versionCode = 84
-+        versionCode = 2114703671
-         versionName = "1.7.21"
+-        versionCode = 88
++        versionCode = 2114828754
+         versionName = "1.8.3"
          testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
          vectorDrawables.useSupportLibrary = true

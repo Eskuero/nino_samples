@@ -1,14 +1,14 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 1b407e6..15e700e 100644
+index 3a24d24..44df540 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -19,7 +19,7 @@ android {
          applicationId = "com.dimowner.audiorecorder"
          minSdk = 26
          targetSdk = 37
--        versionCode = 946
-+        versionCode = 2114692107
-         versionName = "2.2.1"
+-        versionCode = 951
++        versionCode = 2114808319
+         versionName = "2.5.0"
  
          testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 @@ -63,11 +63,9 @@ android {

@@ -1,3 +1,7 @@
 Remote: https://github.com/QuantumBadger/RedReader
 Branch: 
 HEAD: ac08f90d23301c8fde095246825a413092003763
+
+##############################################################################
+WARNING: This configuration matches the release published on the repository but new package builds are disabled
+##############################################################################

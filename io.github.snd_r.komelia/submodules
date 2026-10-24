@@ -1,20 +1,128 @@
 Entering 'third_party/ChipTextField'
 https://github.com/Snd-R/ChipTextField
-a06f5f356cd0daa698404808100eade87d2614d8
+7c575c550c83e95fb2c9eb44ffa35264becd8739
+
+Entering 'third_party/Little-CMS'
+https://github.com/mm2/Little-CMS
+21c582a594fe5279f90c0b93437c398f93bf62b0
+
+Entering 'third_party/brotli'
+https://github.com/google/brotli
+028fb5a23661f123017c060daa546b55cf4bde29
 
 Entering 'third_party/compose-sonner'
 https://github.com/Snd-R/compose-sonner
-486fbd06c42c0c4e930c4642a5d80dd767e3c2d0
+92c5c82d175a106f9779c8fad886679bf430d484
 
-Entering 'third_party/indexeddb'
-https://github.com/Snd-R/indexeddb
-618a03be3da1bbfd988c777737fbb5683451f48d
+Entering 'third_party/dav1d'
+https://code.videolan.org/videolan/dav1d.git
+54706fc6bc0cdecab7e9593974a4039cc038fca7
+
+Entering 'third_party/glib'
+https://gitlab.gnome.org/GNOME/glib.git
+43bc79ea8803e33c5eb368085e2d5906f9f98079
+
+Entering 'third_party/glib/subprojects/gvdb'
+https://gitlab.gnome.org/GNOME/gvdb.git
+2b42fc75f09dbe1cd1057580b5782b08f2dcb400
+
+Entering 'third_party/highway'
+https://github.com/google/highway
+2607d3b5b0113992fe84d3848859eae13b3b52c1
+
+Entering 'third_party/libde265'
+https://github.com/strukturag/libde265.git
+4dd701fffac01632ffd5cabc5ef10deb56accba1
+
+Entering 'third_party/libexif'
+https://github.com/libexif/libexif
+b2edc5a8adf4d1b79ce9413a9c9d8f3ab871c082
+
+Entering 'third_party/libexpat'
+https://github.com/libexpat/libexpat.git
+c61098da494eea1cbd091118118dcee417faacea
+
+Entering 'third_party/libffi'
+https://github.com/libffi/libffi
+5c1c43091ed611fdea774374355eb938c73a9157
+
+Entering 'third_party/libheif'
+https://github.com/strukturag/libheif.git
+2c4bbb54c2738d4a5efbbe3e5fa1d5d76bb88eb0
+
+Entering 'third_party/libjpeg-turbo'
+https://github.com/libjpeg-turbo/libjpeg-turbo
+b47f048e2387a31842e6c09b89d55a1772ed06c9
+
+Entering 'third_party/libjxl'
+https://github.com/libjxl/libjxl
+4df1e9eccdf86b8df4c0c7c08f529263906f9c4f
+
+Entering 'third_party/libjxl/testdata'
+https://github.com/libjxl/testdata
+ff8d743aaba05b3014f17e5475e576242fa979fc
+
+Entering 'third_party/libjxl/third_party/brotli'
+https://github.com/google/brotli
+36533a866ed1ca4b75cf049f4521e4ec5fe24727
+
+Entering 'third_party/libjxl/third_party/googletest'
+https://github.com/google/googletest
+58d77fa8070e8cec2dc1ed015d66b454c8d78850
+
+Entering 'third_party/libjxl/third_party/highway'
+https://github.com/google/highway
+457c891775a7397bdb0376bb1031e6e027af1c48
+
+Entering 'third_party/libjxl/third_party/lcms'
+https://github.com/mm2/Little-CMS
+65c63bf549d78253c14b30b3d62cb668bbbe612c
+
+Entering 'third_party/libjxl/third_party/libjpeg-turbo'
+https://github.com/libjpeg-turbo/libjpeg-turbo.git
+8ecba3647edb6dd940463fedf38ca33a8e2a73d1
+
+Entering 'third_party/libjxl/third_party/libpng'
+https://github.com/glennrp/libpng.git
+f135775ad4e5d4408d2e12ffcc71bb36e6b48551
+
+Entering 'third_party/libjxl/third_party/sjpeg'
+https://github.com/webmproject/sjpeg.git
+e5ab13008bb214deb66d5f3e17ca2f8dbff150bf
+
+Entering 'third_party/libjxl/third_party/skcms'
+https://skia.googlesource.com/skcms
+42030a771244ba67f86b1c1c76a6493f873c5f91
+
+Entering 'third_party/libjxl/third_party/zlib'
+https://github.com/madler/zlib.git
+51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf
+
+Entering 'third_party/libpng'
+https://github.com/pnggroup/libpng
+3061454d980de7d53608f594194cfac722721d2a
+
+Entering 'third_party/libtiff'
+https://gitlab.com/libtiff/libtiff.git
+d01a94be176f5f6a87f7ee1c0b32e65416aa2b4d
+
+Entering 'third_party/libvips'
+https://github.com/libvips/libvips.git
+7c28da9c2b8b5b8defe54f2ae92ee474c0e2d6e4
+
+Entering 'third_party/libwebp'
+https://chromium.googlesource.com/webm/libwebp
+991170bbab3e6afc74666d124f3f1dc7be942cd0
+
+Entering 'third_party/onnxruntime'
+https://github.com/microsoft/onnxruntime
+7a71bc575b189cdedea7fa2c0f87389f870bd10e
 
 Entering 'third_party/secret-service'
 https://github.com/Snd-R/secret-service
-fbacfc6e5fcd9422e1f816ae7e4aaedcbdd36a0f
+907b46e55a9bd4f5c7df795a17f1e09f2fee70cb
 
-Entering 'third_party/secret-service/hkdf'
-https://github.com/Snd-R/hkdf
-1d42fc2def0fcc7c04b7617678ee943d65e62197
+Entering 'third_party/zlib-ng'
+https://github.com/zlib-ng/zlib-ng.git
+12731092979c6d07f42da27da673a9f6c7b13586
 

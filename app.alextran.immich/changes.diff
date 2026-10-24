@@ -1,14 +1,18 @@
 diff --git a/mise.lock b/mise.lock
-index f12064a23c..036efd4310 100644
+index a02cbedc24..2905a3dce8 100644
 --- a/mise.lock
 +++ b/mise.lock
-@@ -82,6 +82,23 @@ url_api = "https://api.github.com/repos/extism/js-pdk/releases/assets/353224133"
- version = "7.1.3-6"
+@@ -92,24 +92,29 @@ version = "7.1.3-6"
  backend = "github:jellyfin/jellyfin-ffmpeg"
  
-+[tools."github:jellyfin/jellyfin-ffmpeg".options]
+ [tools."github:jellyfin/jellyfin-ffmpeg".options]
+-asset_pattern = "jellyfin-ffmpeg_*_portable_macarm64-gpl.tar.xz"
 +asset_pattern = "jellyfin-ffmpeg_*_portable_linux64-gpl.tar.xz"
-+
+ 
+-[tools."github:jellyfin/jellyfin-ffmpeg"."platforms.macos-arm64"]
+-checksum = "sha256:e024d5e78d5414e75f0181036cd21373fafb9270c72894dfd7dbda2572439820"
+-url = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v7.1.3-6/jellyfin-ffmpeg_7.1.3-6_portable_macarm64-gpl.tar.xz"
+-url_api = "https://api.github.com/repos/jellyfin/jellyfin-ffmpeg/releases/assets/408995838"
 +[tools."github:jellyfin/jellyfin-ffmpeg"."platforms.linux-x64"]
 +checksum = "sha256:39e99a7927468a6abec5f65d00f55010e8ff2ae3c2605294f179c94f6ae21af2"
 +url = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v7.1.3-6/jellyfin-ffmpeg_7.1.3-6_portable_linux64-gpl.tar.xz"
@@ -18,15 +22,27 @@ index f12064a23c..036efd4310 100644
 +checksum = "sha256:39e99a7927468a6abec5f65d00f55010e8ff2ae3c2605294f179c94f6ae21af2"
 +url = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v7.1.3-6/jellyfin-ffmpeg_7.1.3-6_portable_linux64-gpl.tar.xz"
 +url_api = "https://api.github.com/repos/jellyfin/jellyfin-ffmpeg/releases/assets/409048879"
-+
-+[[tools."github:jellyfin/jellyfin-ffmpeg"]]
-+version = "7.1.3-6"
-+backend = "github:jellyfin/jellyfin-ffmpeg"
-+
- [tools."github:jellyfin/jellyfin-ffmpeg".options]
- asset_pattern = "jellyfin-ffmpeg_*_portable_macarm64-gpl.tar.xz"
  
-@@ -95,17 +112,12 @@ version = "7.1.3-6"
+ [[tools."github:jellyfin/jellyfin-ffmpeg"]]
+ version = "7.1.3-6"
+ backend = "github:jellyfin/jellyfin-ffmpeg"
+ 
+ [tools."github:jellyfin/jellyfin-ffmpeg".options]
+-asset_pattern = "jellyfin-ffmpeg_*_portable_mac64-gpl.tar.xz"
++asset_pattern = "jellyfin-ffmpeg_*_portable_macarm64-gpl.tar.xz"
+ 
+-[tools."github:jellyfin/jellyfin-ffmpeg"."platforms.macos-x64"]
+-checksum = "sha256:066ede9774aaae97a18098aaeea8b7e0d286653eb8618f640476e99c59a536c2"
+-url = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v7.1.3-6/jellyfin-ffmpeg_7.1.3-6_portable_mac64-gpl.tar.xz"
+-url_api = "https://api.github.com/repos/jellyfin/jellyfin-ffmpeg/releases/assets/408995889"
++[tools."github:jellyfin/jellyfin-ffmpeg"."platforms.macos-arm64"]
++checksum = "sha256:e024d5e78d5414e75f0181036cd21373fafb9270c72894dfd7dbda2572439820"
++url = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v7.1.3-6/jellyfin-ffmpeg_7.1.3-6_portable_macarm64-gpl.tar.xz"
++url_api = "https://api.github.com/repos/jellyfin/jellyfin-ffmpeg/releases/assets/408995838"
+ 
+ [[tools."github:jellyfin/jellyfin-ffmpeg"]]
+ version = "7.1.3-6"
+@@ -133,17 +138,12 @@ version = "7.1.3-6"
  backend = "github:jellyfin/jellyfin-ffmpeg"
  
  [tools."github:jellyfin/jellyfin-ffmpeg".options]
@@ -47,29 +63,10 @@ index f12064a23c..036efd4310 100644
 +url = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v7.1.3-6/jellyfin-ffmpeg_7.1.3-6_portable_mac64-gpl.tar.xz"
 +url_api = "https://api.github.com/repos/jellyfin/jellyfin-ffmpeg/releases/assets/408995889"
  
- [[tools."github:jellyfin/jellyfin-ffmpeg"]]
- version = "7.1.3-6"
-@@ -133,18 +145,6 @@ checksum = "sha256:7b7168149689610296f3a187c717056ce0786cc125a31caf28056737e9ba1
- url = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v7.1.3-6/jellyfin-ffmpeg_7.1.3-6_portable_win64-clang-gpl.zip"
- url_api = "https://api.github.com/repos/jellyfin/jellyfin-ffmpeg/releases/assets/409036094"
- 
--[[tools."github:jellyfin/jellyfin-ffmpeg"]]
--version = "7.1.3-6"
--backend = "github:jellyfin/jellyfin-ffmpeg"
--
--[tools."github:jellyfin/jellyfin-ffmpeg".options]
--asset_pattern = "jellyfin-ffmpeg_*_portable_mac64-gpl.tar.xz"
--
--[tools."github:jellyfin/jellyfin-ffmpeg"."platforms.macos-x64"]
--checksum = "sha256:066ede9774aaae97a18098aaeea8b7e0d286653eb8618f640476e99c59a536c2"
--url = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v7.1.3-6/jellyfin-ffmpeg_7.1.3-6_portable_mac64-gpl.tar.xz"
--url_api = "https://api.github.com/repos/jellyfin/jellyfin-ffmpeg/releases/assets/408995889"
--
  [[tools."github:webassembly/binaryen"]]
  version = "version_124"
- backend = "github:webassembly/binaryen"
 diff --git a/mobile/android/app/build.gradle b/mobile/android/app/build.gradle
-index 1f22eeaf52..8a584f955e 100644
+index 7b3217ef85..58b855be17 100644
 --- a/mobile/android/app/build.gradle
 +++ b/mobile/android/app/build.gradle
 @@ -40,7 +40,7 @@ android {
@@ -77,11 +74,11 @@ index 1f22eeaf52..8a584f955e 100644
      minSdk = 26
      targetSdk = flutter.targetSdkVersion
 -    versionCode flutter.versionCode
-+    versionCode 2114697000
++    versionCode 2114839345
      versionName flutter.versionName
+     resValue "string", "app_name", "Immich"
    }
- 
-@@ -124,6 +124,6 @@ dependencies {
+@@ -119,6 +119,6 @@ dependencies {
  }
  
  // This is uncommented in F-Droid build script
@@ -92,120 +89,94 @@ index 1f22eeaf52..8a584f955e 100644
 +    exclude group: 'com.google.android.gms'
 +}
 diff --git a/mobile/mise.lock b/mobile/mise.lock
-index 763c026559..dff7a52a83 100644
+index c22bf7cfc7..c1e69f6960 100644
 --- a/mobile/mise.lock
 +++ b/mobile/mise.lock
 @@ -11,6 +11,7 @@ url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linu
- url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.44.1-stable.tar.xz"
+ url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.2-stable.tar.xz"
  
  [tools."aqua:flutter/flutter"."platforms.linux-x64"]
-+checksum = "blake3:b7e0d033044e5a670baf083ea9ef66f76a32a89abe3791f2b0908f114c725a8f"
- url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.44.1-stable.tar.xz"
++checksum = "blake3:f7bddcf1b5a50b03a3b3cf6a6fb5659f03244c74b525333c127b8254246ab66d"
+ url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.2-stable.tar.xz"
  
  [tools."aqua:flutter/flutter"."platforms.linux-x64-musl"]
-@@ -29,15 +30,8 @@ url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/wind
- version = "1.37.0"
+@@ -31,12 +32,17 @@ version = "1.39.1"
  backend = "github:CQLabs/homebrew-dcm"
  
--[tools."github:CQLabs/homebrew-dcm"."platforms.linux-arm64"]
--checksum = "sha256:253da2512b149913dfe345bf9a62a79acb2d730f66e71162ba4a92dfc4224b82"
--url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-linux-arm-release.zip"
--url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543838"
--
--[tools."github:CQLabs/homebrew-dcm"."platforms.linux-arm64-musl"]
--checksum = "sha256:253da2512b149913dfe345bf9a62a79acb2d730f66e71162ba4a92dfc4224b82"
--url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-linux-arm-release.zip"
--url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543838"
-+[tools."github:CQLabs/homebrew-dcm".options]
+ [tools."github:CQLabs/homebrew-dcm".options]
+-asset_pattern = "dcm-macos-arm-release.zip"
 +asset_pattern = "dcm-linux-x64-release.zip"
  
- [tools."github:CQLabs/homebrew-dcm"."platforms.linux-x64"]
- checksum = "sha256:477e086d4099c12f21e5ccd83b005d5fb945dd4cac4fd127fd9a08d7649af1cf"
-@@ -49,21 +43,6 @@ checksum = "sha256:477e086d4099c12f21e5ccd83b005d5fb945dd4cac4fd127fd9a08d7649af
- url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-linux-x64-release.zip"
- url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543797"
- 
 -[tools."github:CQLabs/homebrew-dcm"."platforms.macos-arm64"]
--checksum = "sha256:30bede64367d09067093cc57af6ec9496d7717898138ded5cb98a16ac8dd9d93"
--url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-macos-arm-release.zip"
--url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543757"
--
--[tools."github:CQLabs/homebrew-dcm"."platforms.macos-x64"]
--checksum = "sha256:e56cb99872be7445a4de1d37e5438ca70e3bcd83be7a2b9b385e3538881f8068"
--url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-macos-x64-release.zip"
--url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543727"
--
--[tools."github:CQLabs/homebrew-dcm"."platforms.windows-x64"]
--checksum = "sha256:f133470daa3fb0427f039b424392af7e917d7e7db6b556aa2a968ab0e31587da"
--url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-windows-release.zip"
--url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543660"
--
+-checksum = "sha256:38ad6085e741c0fb1646b9057c4c2e2b627442e063d3837924dd8ed4bb9e0133"
+-url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-macos-arm-release.zip"
+-url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437676"
++[tools."github:CQLabs/homebrew-dcm"."platforms.linux-x64"]
++checksum = "sha256:a7a3033f16e03694db866d627865d0baf4befb04993f2c1111757f9613f02c62"
++url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-linux-x64-release.zip"
++url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437735"
++
++[tools."github:CQLabs/homebrew-dcm"."platforms.linux-x64-musl"]
++checksum = "sha256:a7a3033f16e03694db866d627865d0baf4befb04993f2c1111757f9613f02c62"
++url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-linux-x64-release.zip"
++url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437735"
+ 
  [[tools."github:CQLabs/homebrew-dcm"]]
- version = "1.37.0"
+ version = "1.39.1"
+@@ -60,41 +66,36 @@ version = "1.39.1"
  backend = "github:CQLabs/homebrew-dcm"
-@@ -86,17 +65,12 @@ version = "1.37.0"
+ 
+ [tools."github:CQLabs/homebrew-dcm".options]
+-asset_pattern = "dcm-windows-release.zip"
++asset_pattern = "dcm-macos-x64-release.zip"
+ 
+-[tools."github:CQLabs/homebrew-dcm"."platforms.windows-x64"]
+-checksum = "sha256:1b601ad32b5984eb2d6443b04becb3f56eaccfb1e4b591166afb6ee41265f06c"
+-url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-windows-release.zip"
+-url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437603"
++[tools."github:CQLabs/homebrew-dcm"."platforms.macos-x64"]
++checksum = "sha256:3153dd96c60f0f25662ba52acd88537c53ccee7c9f179911885aa79c21bb72c2"
++url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-macos-x64-release.zip"
++url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437558"
+ 
+ [[tools."github:CQLabs/homebrew-dcm"]]
+ version = "1.39.1"
  backend = "github:CQLabs/homebrew-dcm"
  
  [tools."github:CQLabs/homebrew-dcm".options]
 -asset_pattern = "dcm-linux-x64-release.zip"
 -
 -[tools."github:CQLabs/homebrew-dcm"."platforms.linux-x64"]
--checksum = "sha256:477e086d4099c12f21e5ccd83b005d5fb945dd4cac4fd127fd9a08d7649af1cf"
--url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-linux-x64-release.zip"
--url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543797"
+-checksum = "sha256:a7a3033f16e03694db866d627865d0baf4befb04993f2c1111757f9613f02c62"
+-url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-linux-x64-release.zip"
+-url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437735"
 +asset_pattern = "dcm-macos-arm-release.zip"
  
 -[tools."github:CQLabs/homebrew-dcm"."platforms.linux-x64-musl"]
--checksum = "sha256:477e086d4099c12f21e5ccd83b005d5fb945dd4cac4fd127fd9a08d7649af1cf"
--url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-linux-x64-release.zip"
--url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543797"
+-checksum = "sha256:a7a3033f16e03694db866d627865d0baf4befb04993f2c1111757f9613f02c62"
+-url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-linux-x64-release.zip"
+-url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437735"
 +[tools."github:CQLabs/homebrew-dcm"."platforms.macos-arm64"]
-+checksum = "sha256:30bede64367d09067093cc57af6ec9496d7717898138ded5cb98a16ac8dd9d93"
-+url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-macos-arm-release.zip"
-+url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543757"
++checksum = "sha256:38ad6085e741c0fb1646b9057c4c2e2b627442e063d3837924dd8ed4bb9e0133"
++url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-macos-arm-release.zip"
++url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437676"
  
  [[tools."github:CQLabs/homebrew-dcm"]]
- version = "1.37.0"
-@@ -122,42 +96,6 @@ checksum = "sha256:f133470daa3fb0427f039b424392af7e917d7e7db6b556aa2a968ab0e3158
- url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-windows-release.zip"
- url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543660"
+ version = "1.39.1"
+ backend = "github:CQLabs/homebrew-dcm"
  
--[[tools."github:CQLabs/homebrew-dcm"]]
--version = "1.37.0"
--backend = "github:CQLabs/homebrew-dcm"
--
--[tools."github:CQLabs/homebrew-dcm".options]
--asset_pattern = "dcm-macos-arm-release.zip"
--
--[tools."github:CQLabs/homebrew-dcm"."platforms.macos-arm64"]
--checksum = "sha256:30bede64367d09067093cc57af6ec9496d7717898138ded5cb98a16ac8dd9d93"
--url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.37.0/dcm-macos-arm-release.zip"
--url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/404543757"
--
--[[tools.java]]
--version = "21.0.2"
--backend = "core:java"
--
--[tools.java."platforms.linux-arm64"]
--checksum = "sha256:08db1392a48d4eb5ea5315cf8f18b89dbaf36cda663ba882cf03c704c9257ec2"
--url = "https://download.java.net/java/GA/jdk21.0.2/f2283984656d49d69e91c558476027ac/13/GPL/openjdk-21.0.2_linux-aarch64_bin.tar.gz"
--
--[tools.java."platforms.linux-x64"]
--checksum = "sha256:a2def047a73941e01a73739f92755f86b895811afb1f91243db214cff5bdac3f"
--url = "https://download.java.net/java/GA/jdk21.0.2/f2283984656d49d69e91c558476027ac/13/GPL/openjdk-21.0.2_linux-x64_bin.tar.gz"
--
--[tools.java."platforms.macos-arm64"]
--checksum = "sha256:b3d588e16ec1e0ef9805d8a696591bd518a5cea62567da8f53b5ce32d11d22e4"
--url = "https://download.java.net/java/GA/jdk21.0.2/f2283984656d49d69e91c558476027ac/13/GPL/openjdk-21.0.2_macos-aarch64_bin.tar.gz"
--
--[tools.java."platforms.macos-x64"]
--checksum = "sha256:8fd09e15dc406387a0aba70bf5d99692874e999bf9cd9208b452b5d76ac922d3"
--url = "https://download.java.net/java/GA/jdk21.0.2/f2283984656d49d69e91c558476027ac/13/GPL/openjdk-21.0.2_macos-x64_bin.tar.gz"
--
--[tools.java."platforms.windows-x64"]
--checksum = "sha256:b6c17e747ae78cdd6de4d7532b3164b277daee97c007d3eaa2b39cca99882664"
--url = "https://download.java.net/java/GA/jdk21.0.2/f2283984656d49d69e91c558476027ac/13/GPL/openjdk-21.0.2_windows-x64_bin.zip"
--
+ [tools."github:CQLabs/homebrew-dcm".options]
+-asset_pattern = "dcm-macos-x64-release.zip"
++asset_pattern = "dcm-windows-release.zip"
+ 
+-[tools."github:CQLabs/homebrew-dcm"."platforms.macos-x64"]
+-checksum = "sha256:3153dd96c60f0f25662ba52acd88537c53ccee7c9f179911885aa79c21bb72c2"
+-url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-macos-x64-release.zip"
+-url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437558"
++[tools."github:CQLabs/homebrew-dcm"."platforms.windows-x64"]
++checksum = "sha256:1b601ad32b5984eb2d6443b04becb3f56eaccfb1e4b591166afb6ee41265f06c"
++url = "https://github.com/CQLabs/homebrew-dcm/releases/download/1.39.1/dcm-windows-release.zip"
++url_api = "https://api.github.com/repos/CQLabs/homebrew-dcm/releases/assets/522437603"
+ 
  [[tools.java]]
  version = "21.0.2"
- backend = "core:java"

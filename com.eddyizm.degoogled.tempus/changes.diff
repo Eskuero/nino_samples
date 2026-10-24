@@ -1,13 +1,13 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 2cfafb3c..d66b9ead 100644
+index 9ab44eb5..ee804872 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -15,7 +15,7 @@ android {
          //noinspection OldTargetApi
-         targetSdk = 36
+         targetSdk = 37
  
--        versionCode 38
-+        versionCode 2114706683
-         versionName '4.22.2'
+-        versionCode 51
++        versionCode 2114835803
+         versionName '4.30.0'
          testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
  

@@ -1,5 +1,5 @@
 diff --git a/networksurvey/build.gradle b/networksurvey/build.gradle
-index ca12ac8c..9e5e9269 100644
+index cb58ba9d..2bcf8a28 100644
 --- a/networksurvey/build.gradle
 +++ b/networksurvey/build.gradle
 @@ -37,14 +37,12 @@ android {
@@ -19,7 +19,7 @@ index ca12ac8c..9e5e9269 100644
          }
      }
  
-@@ -127,11 +125,18 @@ android {
+@@ -136,11 +134,18 @@ android {
  
  }
  

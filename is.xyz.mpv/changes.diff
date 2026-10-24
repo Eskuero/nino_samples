@@ -1,16 +1,17 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 1613a46..29ecf77 100644
+index ffc90a0..6104b60 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
-@@ -1,6 +1,6 @@
- apply plugin: 'com.android.application'
+@@ -11,7 +11,7 @@ android {
+         minSdkVersion 23
+         targetSdk 36
  
--ext.abiCodes = ["armeabi-v7a": 1, "arm64-v8a": 2, "x86":3, "x86_64":4]
-+ext.abiCodes = ["arm64-v8a": 1]
- ext.universalBase = 8000
+-        versionCode 48
++        versionCode 2114737844
+         versionName "2026-09-17-release"
  
- android {
-@@ -42,11 +42,17 @@ android {
+         vectorDrawables.useSupportLibrary = true
+@@ -60,27 +60,27 @@ android {
                  if (new File(project.projectDir, "src/main/jniLibs/${abi}").exists())
                      include(abi)
              }
@@ -20,29 +21,43 @@ index 1613a46..29ecf77 100644
      }
  }
  
-+Calendar origin = Calendar.getInstance()
-+origin.set(2021, Calendar.DECEMBER, 31, 23, 59)
-+Date d1 = origin.getTime()
-+Date d2 = new Date()
-+long minutes = (d2.getTime() - d1.getTime()) / 1000 / 60
-+def DateVersionCode = 2112312359 + minutes
- // Map versionCode so each ABI gets a different one
- // e.g. x86 with version 21 gets a versionCode of 3021
- import com.android.build.VariantOutput
-@@ -54,10 +60,7 @@ android.applicationVariants.all { variant ->
-     variant.outputs.each { output ->
-         def base = project.ext.abiCodes.get(output.getFilter(VariantOutput.ABI))
-         // universal APK just gets a constant added to it
--        if (base != null)
--            output.versionCodeOverride = base * 1000 + variant.versionCode
--        else
--            output.versionCodeOverride = universalBase + variant.versionCode
-+        output.versionCodeOverride = universalBase + variant.versionCode + DateVersionCode
-     }
- }
+-// Map versionCode so each ABI gets a different one
+-// e.g. x86 with version 21 gets a versionCode of 3021
+-import com.android.build.api.variant.FilterConfiguration
+-androidComponents {
+-    onVariants(selector().all()) { variant ->
+-        variant.outputs.forEach { output ->
+-            def abiName = output.filters.find { it.filterType == FilterConfiguration.FilterType.ABI }?.identifier
+-            def base = project.ext.abiCodes[abiName]
+-            // universal APK just gets a constant added to it
+-            if (base != null)
+-                output.versionCode.set(output.versionCode.get() + base * 1000)
+-            else
+-                output.versionCode.set(output.versionCode.get() + project.ext.universalBase)
+-        }
+-    }
+-}
++// // Map versionCode so each ABI gets a different one
++// // e.g. x86 with version 21 gets a versionCode of 3021
++// import com.android.build.api.variant.FilterConfiguration
++// androidComponents {
++//     onVariants(selector().all()) { variant ->
++//         variant.outputs.forEach { output ->
++//             def abiName = output.filters.find { it.filterType == FilterConfiguration.FilterType.ABI }?.identifier
++//             def base = project.ext.abiCodes[abiName]
++//             // universal APK just gets a constant added to it
++//             if (base != null)
++//                 output.versionCode.set(output.versionCode.get() + base * 1000)
++//             else
++//                 output.versionCode.set(output.versionCode.get() + project.ext.universalBase)
++//         }
++//     }
++// }
  
+ dependencies {
+     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 diff --git a/buildscripts/buildall.sh b/buildscripts/buildall.sh
-index dca590f..000310b 100755
+index 3250620..0558a59 100755
 --- a/buildscripts/buildall.sh
 +++ b/buildscripts/buildall.sh
 @@ -7,7 +7,7 @@ cleanbuild=0
@@ -54,26 +69,44 @@ index dca590f..000310b 100755
  
  getdeps () {
  	varname="dep_${1//-/_}[*]"
-@@ -190,9 +190,4 @@ else
+@@ -203,9 +203,4 @@ else
  	build $target
  fi
  
 -# be helpful and list the output APKs (if they exist)
 -if wasbuilt "mpv-android"; then
--	ls -lh ../app/build/outputs/apk/{default,api29}/*/*.apk || :
+-	ls -lh ../app/build/outputs/apk/{default,allstorage}/*/*.apk || :
 -fi
 -
  exit 0
 diff --git a/buildscripts/scripts/mpv-android.sh b/buildscripts/scripts/mpv-android.sh
-index af15281..d68c2c1 100755
+index 1bb3dc9..e93df6e 100755
 --- a/buildscripts/scripts/mpv-android.sh
 +++ b/buildscripts/scripts/mpv-android.sh
-@@ -44,7 +44,7 @@ if [ -z "$DONT_BUILD_RELEASE" ]; then
- 	targets+=(assembleRelease)
- 	[ -n "$BUNDLE" ] && targets+=(bundleRelease)
- fi
--./gradlew "${targets[@]}"
-+#./gradlew "${targets[@]}"
+@@ -46,16 +46,16 @@ printf '%s\n' \
+ 	"# This file is automatically written by the build scripts, and read using Gradle" \
+ 	"ndkVersion=$v_ndk_n" "ndkRoot=$ANDROID_NDK_ROOT" >ndk.properties
  
+-
+-if [ -n "$DONT_BUILD_RELEASE" ]; then
+-	./gradlew assembleDebug
+-else
+-	./gradlew assembleDebug assembleRelease
+-	if [ -n "$BUNDLE" ]; then
+-		# needs to be a separate invocation due to AGP bugs...
+-		./gradlew bundleRelease
+-	fi
+-fi
++#
++# if [ -n "$DONT_BUILD_RELEASE" ]; then
++# 	./gradlew assembleDebug
++# else
++# 	./gradlew assembleDebug assembleRelease
++# 	if [ -n "$BUNDLE" ]; then
++# 		# needs to be a separate invocation due to AGP bugs...
++# 		./gradlew bundleRelease
++# 	fi
++# fi
+ 
+ ### Signing
  if [ -n "$ANDROID_SIGNING_KEY" ]; then
- 	cd "${MPV_ANDROID}/app/build/outputs/apk"

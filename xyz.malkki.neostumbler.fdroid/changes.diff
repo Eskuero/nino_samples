@@ -1,17 +1,17 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 992ca209..9beff9de 100644
+index 7e19e2d0..a96c300d 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -33,7 +33,7 @@ android {
+@@ -29,7 +29,7 @@ android {
  
      defaultConfig {
          applicationId = "xyz.malkki.neostumbler"
--        versionCode = 64
-+        versionCode = 2114680397
-         versionName = "2.3.6"
+-        versionCode = 70
++        versionCode = 2114830035
+         versionName = "2.4.2"
  
          androidResources {
-@@ -87,7 +87,6 @@ android {
+@@ -84,7 +84,6 @@ android {
          getByName("debug") { applicationIdSuffix = ".dev" }
  
          getByName("release") {
@@ -19,7 +19,7 @@ index 992ca209..9beff9de 100644
  
              isDebuggable = false
  
-@@ -99,7 +98,7 @@ android {
+@@ -96,7 +95,7 @@ android {
                  "proguard-rules.pro",
              )
  
@@ -28,7 +28,7 @@ index 992ca209..9beff9de 100644
          }
      }
  
-@@ -185,9 +184,9 @@ android {
+@@ -172,9 +171,9 @@ android {
              isEnable = project.hasProperty("enableAbiSplit")
  
              reset()
@@ -40,12 +40,12 @@ index 992ca209..9beff9de 100644
          }
      }
  
-@@ -227,7 +226,7 @@ tasks.register("printVersionName") {
+@@ -301,7 +300,7 @@ tasks.register("printVersionName") {
  }
  
  tasks.register("printVersionCode") {
--    val versionCode = project.android.defaultConfig.versionCode
-+    val versionCode = 2114680397
+-    val versionCode = android.defaultConfig.versionCode
++    val versionCode = 2114830035
  
      doLast { println(versionCode) }
  }

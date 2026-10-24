@@ -1,43 +1,76 @@
-diff --git a/komelia-app/build.gradle.kts b/komelia-app/build.gradle.kts
-index 7f078d0d..24c73bfe 100644
---- a/komelia-app/build.gradle.kts
-+++ b/komelia-app/build.gradle.kts
-@@ -3,6 +3,8 @@ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
- import org.jetbrains.kotlin.gradle.dsl.JvmTarget
- import org.jetbrains.kotlin.gradle.plugin.extraProperties
- import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
-+import java.time.LocalDateTime
-+import java.time.Duration;
+diff --git a/komelia-app/androidApp/build.gradle.kts b/komelia-app/androidApp/build.gradle.kts
+index e78a3679..3b303ba1 100644
+--- a/komelia-app/androidApp/build.gradle.kts
++++ b/komelia-app/androidApp/build.gradle.kts
+@@ -72,7 +72,7 @@ android {
+         applicationId = "io.github.snd_r.komelia"
+         minSdk = libs.versions.android.minSdk.get().toInt()
+         targetSdk = libs.versions.android.targetSdk.get().toInt()
+-        versionCode = libs.versions.android.versionCode.get().toInt()
++        versionCode = 2114804109
+         versionName = libs.versions.app.version.get()
  
- plugins {
-     alias(libs.plugins.kotlinMultiplatform)
-@@ -121,6 +123,11 @@ android {
-             AndroidVariant.PLAY -> "false"
-         }
-         buildConfigField("boolean", "ENABLE_SELF_UPDATES", enableSelfUpdates)
-+        ndk {
-+            abiFilters.apply {
-+                add("arm64-v8a")
-+            }
-+        }
-     }
-     packaging {
-         resources {
-@@ -148,6 +155,17 @@ android {
-         sourceCompatibility = JavaVersion.VERSION_17
-         targetCompatibility = JavaVersion.VERSION_17
-     }
-+    val d1 = LocalDateTime.of(2021, 12, 31, 23, 59);
-+    val d2 = LocalDateTime.now()
-+    val minutes = Duration.between(d1, d2).getSeconds() / 60
-+    val DateVersionCode = (2112312359 + minutes).toInt()
-+    androidComponents {
-+        onVariants { variant ->
-+            variant.outputs.forEach { output ->
-+                output.versionCode.set(DateVersionCode)
-+            }
-+        }
-+    }
+         val enableSelfUpdates = when (androidVariant) {
+Submodule third_party/libvips contains modified content
+diff --git a/third_party/libvips/libvips/resample/thumbnail.c b/third_party/libvips/libvips/resample/thumbnail.c
+index 69eb7a20d..640a48af3 100644
+--- a/third_party/libvips/libvips/resample/thumbnail.c
++++ b/third_party/libvips/libvips/resample/thumbnail.c
+@@ -154,6 +154,7 @@ typedef struct _VipsThumbnail {
+ 	/* Pyramids are stored in pages.
+ 	 */
+ 	gboolean page_pyramid;
++	VipsKernel kernel;
+ 
+ } VipsThumbnail;
+ 
+@@ -844,7 +845,7 @@ vips_thumbnail_build(VipsObject *object)
+ 		in = t[4];
+ 	}
+ 
+-	if (vips_resize(in, &t[5], 1.0 / hshrink, "vscale", 1.0 / vshrink, NULL))
++	if (vips_resize(in, &t[5], 1.0 / hshrink, "vscale", 1.0 / vshrink, "kernel", thumbnail->kernel, NULL))
+ 		return -1;
+ 	in = t[5];
+ 
+@@ -1157,6 +1158,13 @@ vips_thumbnail_class_init(VipsThumbnailClass *class)
+ 		VIPS_ARGUMENT_OPTIONAL_INPUT | VIPS_ARGUMENT_DEPRECATED,
+ 		G_STRUCT_OFFSET(VipsThumbnail, output_profile),
+ 		NULL);
++
++	VIPS_ARG_ENUM(class, "kernel", 999,
++		_("Kernel"),
++		_("Resampling kernel"),
++		VIPS_ARGUMENT_OPTIONAL_INPUT,
++		G_STRUCT_OFFSET(VipsThumbnail, kernel),
++		VIPS_TYPE_KERNEL, VIPS_KERNEL_LANCZOS3);
  }
  
+ static void
+@@ -1167,6 +1175,7 @@ vips_thumbnail_init(VipsThumbnail *thumbnail)
+ 	thumbnail->auto_rotate = TRUE;
+ 	thumbnail->intent = VIPS_INTENT_RELATIVE;
+ 	thumbnail->fail_on = VIPS_FAIL_ON_NONE;
++	thumbnail->kernel = VIPS_KERNEL_LANCZOS3;
+ }
  
+ typedef struct _VipsThumbnailFile {
+Submodule third_party/zlib-ng contains modified content
+diff --git a/third_party/zlib-ng/CMakeLists.txt b/third_party/zlib-ng/CMakeLists.txt
+index 25376429..e2c78b1a 100644
+--- a/third_party/zlib-ng/CMakeLists.txt
++++ b/third_party/zlib-ng/CMakeLists.txt
+@@ -1431,7 +1431,12 @@ endforeach()
+ if(WIN32)
+     # Shared library
+     if(NOT DEFINED BUILD_SHARED_LIBS OR BUILD_SHARED_LIBS)
+-        set_target_properties(zlib-ng PROPERTIES OUTPUT_NAME zlib${SUFFIX})
++	if(MINGW)
++            # When cross-compiling with MinGW-w64, we want to make libz, not libzlib
++            set_target_properties(${ZLIB_INSTALL_LIBRARIES} PROPERTIES OUTPUT_NAME z${SUFFIX})
++        else()
++            set_target_properties(${ZLIB_INSTALL_LIBRARIES} PROPERTIES OUTPUT_NAME zlib${SUFFIX})
++        endif()
+     endif()
+     # Static library
+     if(NOT DEFINED BUILD_SHARED_LIBS)
