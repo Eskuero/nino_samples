@@ -1,8 +1,8 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index fbdd556a..87a06a91 100644
+index f4722ef8..c37bb6bf 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -49,8 +49,8 @@ configure<ApplicationExtension> {
+@@ -51,8 +51,8 @@ configure<ApplicationExtension> {
              val noSplits = providers.gradleProperty("noSplits").isPresent
              isEnable = !noSplits
              reset()
@@ -13,16 +13,16 @@ index fbdd556a..87a06a91 100644
          }
      }
  
-@@ -58,7 +58,7 @@ configure<ApplicationExtension> {
+@@ -60,7 +60,7 @@ configure<ApplicationExtension> {
          applicationId = Constants.APP_ID
          minSdk = libs.versions.minSdk.get().toInt()
          targetSdk = libs.versions.targetSdk.get().toInt()
 -        versionCode = libs.versions.versionCode.get().toInt()
-+        versionCode = 2114835808
++        versionCode = 2114906738
          versionName = libs.versions.versionName.get()
  
          experimentalProperties["android.experimental.disableGitVersion"] = true
-@@ -99,7 +99,6 @@ configure<ApplicationExtension> {
+@@ -101,7 +101,6 @@ configure<ApplicationExtension> {
                  getDefaultProguardFile("proguard-android-optimize.txt"),
                  "proguard-rules.pro",
              )

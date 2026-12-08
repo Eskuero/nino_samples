@@ -1,8 +1,8 @@
 diff --git a/networksurvey/build.gradle b/networksurvey/build.gradle
-index cb58ba9d..2bcf8a28 100644
+index 95948bda..d1ea05c5 100644
 --- a/networksurvey/build.gradle
 +++ b/networksurvey/build.gradle
-@@ -37,14 +37,12 @@ android {
+@@ -38,14 +38,12 @@ android {
          abi {
              enable = true
              reset()
@@ -19,7 +19,7 @@ index cb58ba9d..2bcf8a28 100644
          }
      }
  
-@@ -136,11 +134,18 @@ android {
+@@ -146,11 +144,18 @@ android {
  
  }
  

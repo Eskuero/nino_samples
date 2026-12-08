@@ -1,3 +1,7 @@
 Remote: https://github.com/bluesky-social/social-app/
 Branch: main
 HEAD: cc7413e25787922cb5c0f1c5cc7ba9bfe0793694
+
+##############################################################################
+WARNING: This configuration matches the release published on the repository but new package builds are disabled
+##############################################################################

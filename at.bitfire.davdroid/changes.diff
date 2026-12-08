@@ -1,5 +1,5 @@
 diff --git a/app-ose/build.gradle.kts b/app-ose/build.gradle.kts
-index 515d97804..ec154359f 100644
+index 6073dbcdc..917161a51 100644
 --- a/app-ose/build.gradle.kts
 +++ b/app-ose/build.gradle.kts
 @@ -2,6 +2,9 @@
@@ -48,7 +48,7 @@ index 515d97804..ec154359f 100644
  }
  
  dependencies {
-@@ -133,4 +148,4 @@ dependencies {
+@@ -134,4 +149,4 @@ dependencies {
      implementation(libs.guava)
      implementation(libs.okhttp.base)
      implementation(libs.openid.appauth)

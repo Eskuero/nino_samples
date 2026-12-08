@@ -1,13 +1,13 @@
 diff --git a/app-k9mail/build.gradle.kts b/app-k9mail/build.gradle.kts
-index 6ad834bc47..929c39e38b 100644
+index 1cc4287c61..bdf0cc4b1d 100644
 --- a/app-k9mail/build.gradle.kts
 +++ b/app-k9mail/build.gradle.kts
-@@ -16,7 +16,7 @@ android {
+@@ -17,7 +17,7 @@ android {
          applicationId = "com.fsck.k9"
          testApplicationId = "com.fsck.k9.tests"
  
--        versionCode = 39045
-+        versionCode = 2114816898
-         versionName = "24.0"
+-        versionCode = 39047
++        versionCode = 2114897582
+         versionName = "26.0"
  
          buildConfigField("String", "CLIENT_INFO_APP_NAME", "\"K-9 Mail\"")

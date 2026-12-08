@@ -1,14 +1,14 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 7e19e2d0..a96c300d 100644
+index f48cb516..9507a679 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -29,7 +29,7 @@ android {
  
      defaultConfig {
          applicationId = "xyz.malkki.neostumbler"
--        versionCode = 70
-+        versionCode = 2114830035
-         versionName = "2.4.2"
+-        versionCode = 74
++        versionCode = 2114906736
+         versionName = "2.5.0"
  
          androidResources {
 @@ -84,7 +84,6 @@ android {
@@ -28,7 +28,7 @@ index 7e19e2d0..a96c300d 100644
          }
      }
  
-@@ -172,9 +171,9 @@ android {
+@@ -160,9 +159,9 @@ android {
              isEnable = project.hasProperty("enableAbiSplit")
  
              reset()
@@ -40,12 +40,12 @@ index 7e19e2d0..a96c300d 100644
          }
      }
  
-@@ -301,7 +300,7 @@ tasks.register("printVersionName") {
+@@ -289,7 +288,7 @@ tasks.register("printVersionName") {
  }
  
  tasks.register("printVersionCode") {
 -    val versionCode = android.defaultConfig.versionCode
-+    val versionCode = 2114830035
++    val versionCode = 2114906736
  
      doLast { println(versionCode) }
  }
